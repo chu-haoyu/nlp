@@ -1,0 +1,4 @@
+jieba>=0.42.1
+pypinyin>=0.51.0
+pyinstaller>=6.0.0
+Flask>=3.0.0

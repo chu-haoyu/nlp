@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>拼音汉字转换系统</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d7a57'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='30' fill='white' font-family='Arial'%3EP%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>拼音汉字转换系统</h1>
+          <p>基于 Bigram 语言模型与 Viterbi 动态规划的中文转换 Demo</p>
+        </div>
+        <div class="status">
+          <span class="status-dot"></span>
+          本地模型已加载
+        </div>
+      </header>
+
+      <section class="workspace">
+        <div class="convert-panel">
+          <form id="convertForm" class="input-form">
+            <label for="pinyinInput">输入中文或拼音</label>
+            <textarea id="pinyinInput" rows="4" spellcheck="false">自然语言处理</textarea>
+            <div class="toolbar">
+              <div class="examples" aria-label="示例输入">
+                <button type="button" data-example="自然语言处理">中文转拼音</button>
+                <button type="button" data-example="zi ran yu yan chu li">拼音转中文</button>
+                <button type="button" data-example="我喜欢听邓紫棋的歌">邓紫棋</button>
+                <button type="button" data-example="bei jing shi zhong guo de shou du">北京</button>
+              </div>
+              <div class="control-group">
+                <label for="topK">候选数</label>
+                <select id="topK">
+                  <option value="3">3</option>
+                  <option value="5" selected>5</option>
+                  <option value="10">10</option>
+                </select>
+                <button class="primary-button" type="submit">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  转换
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="result-box">
+            <div class="result-head">
+              <span id="resultTitle">转换结果</span>
+              <button id="copyButton" type="button" title="复制结果">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 8h10v10H8zM6 14H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div id="bestResult" class="best-result">zi ran yu yan chu li</div>
+            <p id="message" class="message">输入中文会转成拼音，输入拼音会转成汉字。</p>
+          </div>
+
+          <div class="candidates">
+            <h2 id="candidateTitle">拼音音节</h2>
+            <ol id="candidateList">
+              <li>
+                <span class="candidate-text">zi / ran / yu / yan / chu / li</span>
+                <span class="candidate-score">待计算</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="learn-panel">
+            <h2>人工纠错学习</h2>
+            <div class="learn-row">
+              <input id="correctionInput" type="text" placeholder="输入正确结果，例如：美汁源果粒橙">
+              <button id="learnButton" type="button">学习</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="info-panel">
+          <section>
+            <h2>模型方法</h2>
+            <div class="method-list">
+              <div>
+                <strong>Bigram</strong>
+                <span>统计相邻词搭配概率</span>
+              </div>
+              <div>
+                <strong>Viterbi</strong>
+                <span>动态规划寻找全局最优路径</span>
+              </div>
+              <div>
+                <strong>平滑</strong>
+                <span>避免未见词对概率为零</span>
+              </div>
+              <div>
+                <strong>增强</strong>
+                <span>支持中文转拼音、专有名词和加权学习</span>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2>训练产物</h2>
+            <ul class="file-list">
+              <li>model/word_freq.txt</li>
+              <li>model/Bigram_freq.txt</li>
+              <li>model/model.json</li>
+              <li>data/proper_nouns.txt</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>模型规模</h2>
+            <ul class="summary-list">
+              {% for item in model_summary %}
+              <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          </section>
+        </aside>
+      </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

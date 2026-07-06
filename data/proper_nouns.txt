@@ -1,0 +1,9 @@
+# word	pinyin	boost	category
+美汁源果粒橙	mei zhi yuan guo li cheng	40	品牌
+可口可乐	ke kou ke le	34	品牌
+百事可乐	bai shi ke le	34	品牌
+哈尔滨工业大学	ha er bin gong ye da xue	32	机构
+北京大学	bei jing da xue	32	机构
+清华大学	qing hua da xue	32	机构
+自然语言处理	zi ran yu yan chu li	30	课程术语
+拼音汉字转换系统	pin yin han zi zhuan huan xi tong	30	课程术语
